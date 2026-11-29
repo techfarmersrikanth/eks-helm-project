@@ -37,6 +37,17 @@ phases:
     commands:
       - echo "Connecting to EKS"
       - aws eks update-kubeconfig --region us-east-1 --name my-eks-cluster
+      - echo "Checking CodeBuild identity"
+      - aws sts get-caller-identity
+
+      - echo "Checking EKS token"
+      - aws eks get-token --region us-east-1 --cluster-name my-eks-cluster
+
+      - echo "Checking kubeconfig"
+      - kubectl config current-context
+
+      - echo "Testing Kubernetes API"
+      - kubectl get namespace dev
 
       - echo "Deploying application using Helm"
       - helm upgrade --install java-app ./helm/java-app --namespace dev --create-namespace --set image.repository=${ECR_URI} --set image.tag=${IMAGE_TAG} --wait --timeout 5m
