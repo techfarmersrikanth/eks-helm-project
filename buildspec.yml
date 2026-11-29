@@ -36,7 +36,7 @@ phases:
   post_build:
     commands:
       - echo "Connecting to EKS"
-      - aws eks update-kubeconfig --region ${AWS_DEFAULT_REGION} --name my-eks-cluster
+      - aws eks update-kubeconfig --region us-east-1 --name my-eks-cluster
 
       - echo "Deploying application using Helm"
       - helm upgrade --install java-app ./helm/java-app --namespace dev --create-namespace --set image.repository=${ECR_URI} --set image.tag=${IMAGE_TAG} --wait --timeout 5m
